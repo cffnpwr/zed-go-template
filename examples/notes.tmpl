@@ -1,0 +1,15 @@
+{{/* Plain-text note. No outer language is injected for a bare .tmpl file. */}}
+Release notes for {{ .Project }} v{{ .Version }}
+Generated on {{ .Date }}.
+
+{{ if .Highlights -}}
+Highlights:
+{{ range .Highlights }}  - {{ . }}
+{{ end }}
+{{- else -}}
+No highlights this release.
+{{ end }}
+
+{{- with .Author }}
+Prepared by {{ .Name }} <{{ .Email }}>.
+{{- end }}

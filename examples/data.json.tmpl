@@ -1,0 +1,13 @@
+{
+  "service": {{ .Service.Name | printf "%q" }},
+  "version": {{ .Service.Version | printf "%q" }},
+  "debug": {{ if .Debug }}true{{ else }}false{{ end }},
+  "endpoints": [
+{{- range $index, $endpoint := .Endpoints }}
+    {{ if $index }},{{ end }}{
+      "path": {{ $endpoint.Path | printf "%q" }},
+      "method": {{ $endpoint.Method | printf "%q" }}
+    }
+{{- end }}
+  ]
+}

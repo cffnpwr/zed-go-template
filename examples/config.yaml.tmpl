@@ -1,0 +1,24 @@
+# Application configuration rendered from values.
+app:
+  name: {{ or .App.Name "my-app" }}
+  environment: {{ .App.Environment }}
+  replicas: {{ .App.Replicas }}
+
+{{- if .Features.Metrics }}
+metrics:
+  enabled: true
+  port: {{ or .Features.MetricsPort 9090 }}
+{{- end }}
+
+server:
+  hosts:
+{{- range .Server.Hosts }}
+    - {{ . }}
+{{- end }}
+
+{{- with .Database }}
+database:
+  host: {{ .Host }}
+  port: {{ .Port }}
+  name: {{ .Name }}
+{{- end }}

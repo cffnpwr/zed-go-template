@@ -1,0 +1,26 @@
+{{- define "page" -}}
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>{{ .Title }}</title>
+  </head>
+  <body>
+    <h1>{{ .Title }}</h1>
+
+    {{- if .User }}
+    <p>Welcome back, {{ .User.Name }}.</p>
+    {{- else }}
+    <p>Welcome, guest.</p>
+    {{- end }}
+
+    <ul>
+    {{- range .Items }}
+      <li>{{ .Label }}: {{ .Price | printf "$%.2f" }}</li>
+    {{- end }}
+    </ul>
+  </body>
+</html>
+{{- end -}}
+
+{{ template "page" . }}
