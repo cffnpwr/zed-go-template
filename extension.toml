@@ -1,0 +1,11 @@
+id = "go-template"
+name = "Go Template"
+version = "0.1.0"
+schema_version = 1
+authors = ["cffnpwr <cffnpwr@gmail.com>"]
+description = "Go template (text/template, html/template) syntax highlighting for many embedded languages."
+repository = "https://github.com/cffnpwr/zed-go-template"
+
+[grammars.gotmpl]
+repository = "https://github.com/ngalaiko/tree-sitter-go-template"
+rev = "aa71f63de226c5592dfbfc1f29949522d7c95fac"
