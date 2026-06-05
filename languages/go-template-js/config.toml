@@ -1,0 +1,22 @@
+name = "Go Template (JavaScript)"
+grammar = "gotmpl"
+path_suffixes = [
+    "js.tmpl",
+    "js.gotmpl",
+    "js.tpl",
+    "mjs.tmpl",
+    "mjs.gotmpl",
+    "mjs.tpl",
+    "cjs.tmpl",
+    "cjs.gotmpl",
+    "cjs.tpl",
+]
+tab_size = 2
+hard_tabs = false
+block_comment = { start = "{{/*", prefix = "", end = "*/}}", tab_size = 0 }
+brackets = [
+    { start = "{{", end = "}}", close = true, newline = false },
+    { start = "(", end = ")", close = true, newline = false },
+    { start = "\"", end = "\"", close = true, newline = false, not_in = ["comment", "string"] },
+    { start = "`", end = "`", close = true, newline = false, not_in = ["comment", "string"] },
+]

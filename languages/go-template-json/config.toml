@@ -1,0 +1,16 @@
+name = "Go Template (JSON)"
+grammar = "gotmpl"
+path_suffixes = [
+    "json.tmpl",
+    "json.gotmpl",
+    "json.tpl",
+]
+tab_size = 2
+hard_tabs = false
+block_comment = { start = "{{/*", prefix = "", end = "*/}}", tab_size = 0 }
+brackets = [
+    { start = "{{", end = "}}", close = true, newline = false },
+    { start = "(", end = ")", close = true, newline = false },
+    { start = "\"", end = "\"", close = true, newline = false, not_in = ["comment", "string"] },
+    { start = "`", end = "`", close = true, newline = false, not_in = ["comment", "string"] },
+]
